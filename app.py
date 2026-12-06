@@ -13,38 +13,6 @@ st.set_page_config(
     layout="wide",
 )
 
-# कस्टम डार्क थीम और प्रोफेशनल कार्ड स्टाइलिंग (CSS)
-st.markdown(
-    """
-    <style>
-    .stApp {
-        background-color: #0E1117;
-        color: #FAFAFA;
-    }
-    div[data-testid="stMetric"] {
-        background-color: #1A1F2C;
-        border: 1px solid #2E364F;
-        padding: 15px;
-        border-radius: 10px;
-    }
-    .stButton>button {
-        border-radius: 8px;
-        border: 1px solid #00D4FF;
-        background-color: #1A1F2C;
-        color: #FFFFFF;
-    }
-    .stButton>button:hover {
-        background-color: #00D4FF;
-        color: #000000;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-nltk.download("punkt", quiet=True)
-nltk.download("punkt_tab", quiet=True)
-
 # 2. आपके रिज्यूमे का Intents डेटा
 intents = [
     {
