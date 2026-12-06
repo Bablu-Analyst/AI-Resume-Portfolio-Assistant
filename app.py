@@ -6,14 +6,17 @@ import streamlit as st
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
-# 1. पेज सेटिंग्स
+# 1. Page settings
 st.set_page_config(
     page_title="Bablu Yadav | Data Analyst & AI Portfolio",
     page_icon="📊",
     layout="wide",
 )
 
-# 2. आपके रिज्यूमे का Intents डेटा
+nltk.download("punkt",quiet=True)
+nlkt.download("punkt_tab", quiet=True))
+
+# 2.  Intents Data
 intents = [
     {
         "tag": "greeting",
@@ -366,7 +369,7 @@ intents = [
     
 ]
 
-# 3. मॉडल ट्रेनिंग
+# 3. Model training
 vectorizer = TfidfVectorizer()
 clf = LogisticRegression(random_state=0, max_iter=10000)
 
@@ -386,7 +389,7 @@ def chatbot_response(input_text):
       return random.choice(intent["responses"])
 
 
-# 4. अपग्रेडेड साइडबार (Profile + Tech Badges + Resume Download)
+# 4. Upgraded Sidebar (Profile + Tech Badges + Resume Download)
 with st.sidebar:
   st.markdown("## 👨‍💻 Bablu Yadav")
   st.markdown("**Data Analyst | BCA Student**")
@@ -403,7 +406,7 @@ with st.sidebar:
   st.markdown("📧 `babluyadav566323@gmail.com`")
 
   st.markdown("---")
-  # Resume Download बटन (यदि PDF उसी फोल्डर में है)
+  # Resume Download बटन (if the pdf is in the same folder)
   if os.path.exists("Bablu_Yadav_Resume.pdf"):
     with open("Bablu_Yadav_Resume.pdf", "rb") as pdf_file:
       st.download_button(
@@ -418,7 +421,7 @@ with st.sidebar:
     st.session_state.messages = []
     st.rerun()
 
-# 5. मुख्य हेडिंग और KPI मेट्रिक्स कार्ड्स
+# 5. Heading and KPIMetrics Cards
 st.title("📊 Bablu Yadav — AI Data Portfolio")
 st.caption(
     "Interactive AI Assistant & Analytics Showcase | Powered by Python, NLP &"
@@ -433,7 +436,7 @@ m4.metric("Internship", "Codec Tech", "Data Analytics Intern")
 
 st.markdown("---")
 
-# 6. दो टैब्स: AI चैटबॉट और प्रोजेक्ट डैशबोर्ड प्रिव्यू
+# 6. Two Tabs: AI Chatbot and project Dashboard Preview
 tab1, tab2 = st.tabs(
     ["💬 Ask AI Assistant", "📈 Project Highlights (Attrition Analysis)"]
 )
@@ -490,7 +493,7 @@ with tab2:
       " overall attrition**)."
   )
 
-  # प्रोजेक्ट के मुख्य आंकड़ों का विज़ुअल चार्ट
+  # Visual Chart of Key Project Metrics
   chart_data = pd.DataFrame({
       "Department": ["Sales", "Laboratory / R&D", "Human Resources"],
       "Attrition Rate (%)": [20.6, 13.8, 19.0],
