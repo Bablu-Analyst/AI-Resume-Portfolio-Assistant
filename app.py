@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 nltk.download("punkt",quiet=True)
-nlkt.download("punkt_tab",quiet=True)
+nltk.download("punkt_tab",quiet=True)
 
 # 2.  Intents Data
 intents = [
